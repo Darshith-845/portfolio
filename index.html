@@ -81,6 +81,8 @@ main>section:focus{outline:none}
 .mo .pill i{animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 .mbtn{display:none;font:600 14px var(--body);color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+body[data-tone=ember] .nav{mix-blend-mode:normal}
+body[data-tone=ember] .nav .pill:hover{color:var(--fill)}
 .bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 .nojs .bar{display:none}
 @media(max-width:860px){.nav ul{display:none}.js .mbtn{display:block}.nav .pill{display:none}}
@@ -178,6 +180,7 @@ main>section:focus{outline:none}
 /* work */
 .cards{position:relative;z-index:1}
 .wcard{position:sticky;top:calc(84px + var(--i)*16px);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,44px);margin-bottom:9vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);transform-origin:50% 0;box-shadow:0 -20px 50px -30px rgba(0,0,0,.35)}
+.wcard:last-child{margin-bottom:0}
 .wnum{font:500 13px var(--mono);color:var(--soft);margin:0 0 10px}
 .meta{font-size:14px;color:var(--soft);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .meta b{color:var(--ink);font-weight:600}
@@ -194,9 +197,9 @@ main>section:focus{outline:none}
 .mo .flow .dot{display:block;position:absolute;left:4px;width:10px;height:10px;border-radius:50%;background:var(--red);top:10px;animation:fall 2.8s cubic-bezier(.6,0,.4,1) infinite;opacity:0}
 .mo .wcard.on .flow .dot{opacity:1}
 @keyframes fall{0%{top:10px}100%{top:calc(100% - 20px)}}
-.flowKey{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin:0 0 12px}
+.flowKey{display:flex;flex-wrap:wrap;gap:10px 22px;font:500 13px var(--mono);color:var(--soft);margin:-1rem 0 2.2rem;position:relative;z-index:1}
 .flowKey span{display:flex;align-items:center;gap:6px}
-.flowKey i{width:16px;height:10px;border-radius:3px}
+.flowKey i{width:22px;height:13px;border-radius:4px}
 .flowKey .kp{border:1.5px dashed var(--ink)}.flowKey .kd{border:1.5px solid var(--ink);background:var(--card)}
 .step{position:relative;border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:15px;transition:opacity .6s,transform .7s var(--ease),background .3s}
 .mo .step{opacity:.25;transform:translateX(14px)}
@@ -237,6 +240,7 @@ main>section:focus{outline:none}
 .labPin{padding:clamp(90px,13vw,160px) 0 calc(clamp(90px,13vw,160px) + 64px)}
 .labHead{padding:0 clamp(18px,4vw,40px);max-width:1320px;margin:0 auto 26px;width:100%;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .labHead h2{margin:0}
+.labHead .kick{margin-bottom:22px}
 .labHead p{margin:0;color:var(--soft);max-width:36ch}
 .track{display:flex;gap:18px;padding:6px clamp(18px,4vw,40px) 18px;overflow-x:auto;scroll-snap-type:x mandatory}
 .lc{width:min(340px,78vw);flex:none;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;min-height:330px;background:var(--card);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s var(--ease),border-color .4s,background .4s}
@@ -256,6 +260,7 @@ main>section:focus{outline:none}
 .yearBox{position:sticky;top:110px}
 .year{font:400 clamp(90px,14vw,210px)/.85 var(--disp);margin:0;font-variant-numeric:tabular-nums}
 .yearBox p{color:var(--soft);margin:12px 0 0}
+.yearBox .year{color:var(--ink);margin:0}
 .stops{list-style:none;margin:0;padding:0}
 .stops li{padding:26px 0 30px 0;border-top:1px solid var(--line);transition:opacity .5s,padding .5s var(--ease)}
 .mo .stops li{opacity:.32}
@@ -263,7 +268,8 @@ main>section:focus{outline:none}
 .stops .when{font:500 14px var(--body);color:var(--soft)}
 .stops h4{font:600 clamp(22px,2.2vw,30px)/1.15 var(--body);margin:4px 0 8px;letter-spacing:-.01em}
 .stops p{margin:0;color:var(--soft);font-size:16px}
-.scrub{position:sticky;bottom:18px;z-index:20;margin:40px auto 0;max-width:1240px;display:flex;gap:4px;padding:6px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-x:auto}
+.scrub{position:sticky;bottom:18px;z-index:20;margin:40px auto 0;max-width:1240px;display:flex;gap:4px;padding:6px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.scrub::-webkit-scrollbar{display:none}
 .nojs .scrub{display:none}
 .scrub button{flex:1 0 auto;font:500 12.5px/1.25 var(--body);color:var(--soft);background:none;border:0;border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer;text-align:left;transition:background .4s,color .4s}
 .scrub button:hover{background:var(--card)}
@@ -312,9 +318,9 @@ html:not(.mo) .marq>div{flex-wrap:wrap;gap:16px 46px;padding:0 clamp(18px,4vw,40
 @media(max-width:600px){.lb .cnt{display:none}}
 
 /* beliefs */
-.bel p{font:600 clamp(30px,4.6vw,68px)/1.08 var(--body);letter-spacing:-.02em;margin:0 0 .65em;max-width:18ch}
-.mo .bel p .w{opacity:.14;transition:opacity .25s}
-.mo .bel p .w.on{opacity:1}
+.bel #bel p{font:600 clamp(30px,4.6vw,68px)/1.08 var(--body);letter-spacing:-.02em;margin:0 0 .65em;max-width:18ch}
+.mo .bel #bel p .w{opacity:.14;transition:opacity .25s}
+.mo .bel #bel p .w.on{opacity:1}
 .bel small{display:block;font:400 15px var(--body);color:var(--soft);letter-spacing:0;margin-top:10px}
 
 /* contact */
@@ -348,6 +354,14 @@ html:not(.mo) .marq>div{flex-wrap:wrap;gap:16px 46px;padding:0 clamp(18px,4vw,40
 .blink{animation:none}
 .mo .blink{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
+.sign{overflow:hidden;margin:0 calc(-1 * clamp(18px,4vw,40px)) 26px;white-space:nowrap;border-block:1px solid var(--line);padding:14px 0}
+.sign>div{display:inline-flex;gap:40px;font:400 clamp(40px,7vw,96px)/1 var(--disp);text-transform:uppercase}
+.mo .sign>div{animation:marq 30s linear infinite;padding-right:40px}
+.mo .sign:hover>div{animation-play-state:paused}
+.sign span{color:transparent;-webkit-text-stroke:1.2px var(--soft);display:inline-flex;align-items:center;gap:40px;transition:color .4s}
+.sign span::after{content:"";width:.22em;height:.22em;border-radius:50%;background:var(--red)}
+.sign span:hover{color:var(--ink)}
+html:not(.mo) .sign{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--fill);color:#fff;font-weight:600;padding:12px 18px;border-radius:12px;z-index:80;transition:transform .5s var(--spring),visibility 0s .5s}
 .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--spring)}
 
@@ -467,6 +481,7 @@ html:not(.mo) .marq>div{flex-wrap:wrap;gap:16px 46px;padding:0 clamp(18px,4vw,40
     <p class="kick">03 · Case studies</p>
     <h2 data-split>Selected work</h2>
     <p class="lead" data-r>Four systems, each one built around the same rule: let the model be creative, and let code be the judge.</p>
+    <p class="flowKey" data-r><span><i class="kp"></i>Dashed: the model proposes</span><span><i class="kd"></i>Solid: code decides</span></p>
     <div class="cards" id="cards">
       <article class="wcard" style="--i:0">
         <div>
@@ -650,6 +665,7 @@ html:not(.mo) .marq>div{flex-wrap:wrap;gap:16px 46px;padding:0 clamp(18px,4vw,40
       <a class="btn" href="https://github.com/Darshith-845" data-mag data-to="GitHub">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/darshith-shetty" data-mag data-to="LinkedIn">LinkedIn</a>
     </div>
+    <div class="sign" aria-hidden="true"><div><span>Darshith Shetty</span><span>Model proposes</span><span>Code decides</span><span>Darshith Shetty</span><span>Model proposes</span><span>Code decides</span></div></div>
     <div class="foot"><span>darshitharunshetty6111@gmail.com</span><span id="clock">Mumbai</span><a class="top" href="#top">Back to top <span aria-hidden="true">↑</span></a><span>© 2026 Darshith Shetty</span></div>
   </div>
 </section>
@@ -724,7 +740,7 @@ function runBoot(){
   html.classList.add('lock');
   let p=0,fontsDone=false;const t0=performance.now();
   (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>fontsDone=true);
-  const step=()=>{const el=performance.now()-t0;const goal=fontsDone?100:Math.min(88,el/22);p+=(goal-p)*.09+(fontsDone?.6:0);p=Math.min(100,p);const n=Math.round(p);const pos=Math.round(n/10);$('#b3').textContent=`↳ darshith@portfolio %  loading 0 ${'-'.repeat(pos)}${n}${'-'.repeat(10-pos)} 100`;if(n>=100&&el>1300){setTimeout(finishBoot,260)}else if(el>4200){finishBoot()}else requestAnimationFrame(step)};
+  const step=()=>{const el=performance.now()-t0;const goal=fontsDone?100:Math.min(88,el/22);p+=(goal-p)*.09+(fontsDone?.6:0);p=Math.min(100,p);const n=Math.round(p);const pos=Math.round(n/10);$('#b3').textContent=`↳ darshith@portfolio %  loading [${'#'.repeat(pos)}${'.'.repeat(10-pos)}] ${n}%`;if(n>=100&&el>1300){setTimeout(finishBoot,260)}else if(el>4200){finishBoot()}else requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
 runBoot();
@@ -857,14 +873,14 @@ if(document.fonts)document.fonts.ready.then(sizeLab);
 /* ---------- main loop ---------- */
 const bar=$('.bar'),secs=$$('main > section'),story=$('#story'),pin=$('#pin'),lines=$$('.stLines p'),big=$('#stBig'),sub=$('#stSub');
 const chalk=$$('.chalk span'),rows=$$('.row'),wcards=$$('.wcard'),beliefs=$$('#bel p'),yearEl=$('#year'),ghosts=$$('[data-speed]'),posters=$$('.poster'),lede=$('.hero .lede');
-let lastYear='',lastStage=-1,lastTone='';
+let lastYear='',lastStage=-1,lastTone='',lastAct=-2;
 function update(now){
   const y=scrollY,vh=innerHeight;
   bar.style.transform=`scaleX(${clamp(y/Math.max(1,maxY()))})`;
   // tone, and the section transition
   let tone='dark';const rects=secs.map(s=>s.getBoundingClientRect());
   secs.forEach((s,i)=>{const r=rects[i];if(r.top<=vh*.5&&r.bottom>vh*.5)tone=s.dataset.tone;
-    if(MO&&i>0){const p=clamp((vh-r.top)/(vh*.75));s.style.setProperty('--rr',(64*(1-p)).toFixed(1)+'px');const prev=secs[i-1];prev.style.setProperty('--sh',(r.top>0&&r.top<vh?.3*(1-r.top/vh):0).toFixed(3))}});
+    if(MO&&i>0){const p=clamp((vh-r.top)/(vh*.75));s.style.setProperty('--rr',(64*(1-p)).toFixed(1)+'px');const prev=secs[i-1];prev.style.setProperty('--sh',(r.top>0&&r.top<vh?.24*(1-r.top/vh):0).toFixed(3))}});
   if(tone!==lastTone){document.body.dataset.tone=tone;lastTone=tone}
   if(!MO)return;
   // hero parallax: chalk follows the cursor, the name and lede drift at different speeds
@@ -895,6 +911,7 @@ function update(now){
   let act=-1;stops.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.62)act=i});
   stops.forEach((s,i)=>s.classList.toggle('on',i===act));
   scrubBtns.forEach((b,i)=>b.classList.toggle('on',i===act));
+  if(act!==lastAct){lastAct=act;const b=scrubBtns[act],sc=b&&b.parentElement;if(b&&sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:b.offsetLeft-sc.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
   const yr=act>=0?stops[act].dataset.y:'2024';if(yr!==lastYear){lastYear=yr;scramble(yearEl,yr,500);$('#yearNote').textContent=act>=0?stops[act].querySelector('.when').textContent+': '+stops[act].querySelector('h4').textContent+'.':'Keep scrolling. Each stop lights up as you reach it.'}
   // photo rows
   rows.forEach(rw=>{const r=rw.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const q=(vh-r.top)/(vh+r.height);const span=Math.max(0,rw.scrollWidth-innerWidth);const d=+rw.dataset.dir;const x=d<0?-q*span*.8:-(1-q)*span*.8;rw.style.transform=`translate3d(${x}px,0,0)`});
