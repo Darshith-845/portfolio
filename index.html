@@ -658,7 +658,7 @@ html:not(.mo) .sign{display:none}
 <section id="contact" class="contact" data-tone="dark" data-label="Let's talk" data-n="08" style="--z:9">
   <div class="wrap">
     <span class="ghost" data-speed="-.12" aria-hidden="true">08</span>
-    <div class="face"><img src="images/head.webp" width="166" height="166" alt="Darshith Shetty"></div>
+    <div class="face"><img src="images/head.webp" width="166" height="166" alt="Darshith Shetty" loading="lazy" decoding="async"></div>
     <p class="kick">08 · Contact</p>
     <p class="lead">Building agents, voice AI or evals, and need someone who ships the part that has to be right?</p>
     <p class="big"><a href="mailto:darshitharunshetty6111@gmail.com" data-cur="Email" id="talk">Let's talk</a></p>
@@ -688,6 +688,7 @@ const MO=html.classList.contains('mo');
 const FINE=matchMedia('(pointer:fine)').matches;
 if(FINE)html.classList.add('fine');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let lastPoke=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GLY='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#%$&';
 
@@ -725,7 +726,7 @@ const pad=n=>String(n).padStart(2,'0');
 function timeIn(tz){try{return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}).format(new Date())}catch(e){return''}}
 let booted=false;
 function finishBoot(){
-  if(booted)return;booted=true;
+  if(booted)return;booted=true;lastPoke=performance.now();
   html.classList.remove('lock');html.classList.add('booted');
   if(!MO){nameEl.classList.add('done');boot.remove();return}
   boot.classList.add('out');setTimeout(()=>boot.remove(),1100);
@@ -797,7 +798,8 @@ const mbtn=$('#mbtn'),menu=$('#menu');
 function openMenu(){menu.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>menu.classList.add('open')));mbtn.setAttribute('aria-expanded','true');html.classList.add('lock');setTimeout(()=>$('#mclose').focus(),60)}
 function closeMenu(quick){if(menu.hidden)return;menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false');html.classList.remove('lock');if(quick)menu.hidden=true;else setTimeout(()=>{menu.hidden=true},650);if(!quick)mbtn.focus()}
 mbtn.addEventListener('click',openMenu);$('#mclose').addEventListener('click',()=>closeMenu());
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)closeMenu()});
+addEventListener('keydown',e=>{if(menu.hidden)return;if(e.key==='Escape'){closeMenu();return}
+  if(e.key==='Tab'){const f=[$('#mclose'),...$$('.menu a')];const k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus()}}});
 
 /* ---------- reveals ---------- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target)}),{rootMargin:'0px 0px -12% 0px'});
@@ -921,10 +923,16 @@ function update(now){
   // beliefs
   beliefs.forEach(p=>{const r=p.getBoundingClientRect();const q=clamp((vh*.85-r.top)/(vh*.45));const ws=p.querySelectorAll('.w');const n=Math.round(q*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))});
 }
+// only redo the scroll work when something moved, so an idle page costs nothing
+const poke=()=>{lastPoke=performance.now()};
+addEventListener('scroll',poke,{passive:true});addEventListener('resize',poke);addEventListener('pointermove',poke,{passive:true});
+if(document.fonts)document.fonts.ready.then(poke);
 function frame(now){
-  if(gliding){cur+=(target-cur)*.095;if(Math.abs(target-cur)<.6){cur=target;gliding=false}scrollTo(0,cur)}
-  if(FINE&&MO){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;lx+=(mx-lx)*.14;ly+=(my-ly)*.14;curEl.style.transform=`translate3d(${cx}px,${cy}px,0)`;curL.style.transform=`translate3d(${lx}px,${ly}px,0)`}
-  update(now);requestAnimationFrame(frame);
+  if(gliding){cur+=(target-cur)*.095;if(Math.abs(target-cur)<.6){cur=target;gliding=false}scrollTo(0,cur);lastPoke=now}
+  const near=Math.abs(mx-cx)+Math.abs(my-cy)+Math.abs(mx-lx)+Math.abs(my-ly)>.5;
+  if(FINE&&MO&&near){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;lx+=(mx-lx)*.14;ly+=(my-ly)*.14;curEl.style.transform=`translate3d(${cx}px,${cy}px,0)`;curL.style.transform=`translate3d(${lx}px,${ly}px,0)`}
+  if(now-lastPoke<900||pts.length||!booted)update(now);
+  requestAnimationFrame(frame);
 }
 if(MO)requestAnimationFrame(frame);else{update(0);addEventListener('scroll',()=>update(0),{passive:true});addEventListener('resize',()=>update(0))}
 }
