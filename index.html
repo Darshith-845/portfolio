@@ -182,7 +182,7 @@ body[data-tone=ember] .nav .pill:hover{color:var(--fill)}
 
 /* work */
 .cards{position:relative;z-index:1}
-.wcard{position:sticky;top:calc(84px + var(--i)*16px);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,44px);margin-bottom:9vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);transform-origin:50% 0;box-shadow:0 -20px 50px -30px rgba(0,0,0,.35)}
+.wcard{position:sticky;top:var(--top,calc(84px + var(--i)*16px));background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,44px);margin-bottom:9vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);transform-origin:50% 0;box-shadow:0 -20px 50px -30px rgba(0,0,0,.35)}
 .wcard:last-child{margin-bottom:0}
 .wnum{font:500 13px var(--mono);color:var(--soft);margin:0 0 10px}
 .meta{font-size:14px;color:var(--soft);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -494,9 +494,8 @@ html:not(.mo) .sign{display:none}
             <li>Grounding enforced in code, and back-tests without look-ahead bias.</li>
           </ul>
           <p class="stack">Python, FastAPI, Pydantic, PostgreSQL, Claude and Gemini APIs, scikit-learn</p>
-          <div class="demo" data-embed="https://drive.google.com/file/d/1jeX-etAu0f_tMmgmRaat-GadZlYCYfI-/preview"><img class="poster" src="images/signal.webp" alt="" width="760" height="507" loading="lazy" decoding="async"><button type="button" class="play" data-cur="Play" aria-label="Watch the Signal demo"><i></i><span>Watch the Signal demo</span></button></div>
-          <p class="note">Video not loading? <a href="https://drive.google.com/file/d/1jeX-etAu0f_tMmgmRaat-GadZlYCYfI-/view" target="_blank" rel="noopener">Open it on Google Drive</a>.</p>
         </div>
+        <div class="side">
         <div class="flow" aria-label="Signal pipeline">
           <div class="fill"></div><div class="dot"></div>
           <div class="step n"><b>Public data</b><small>multilingual news, tenders, registries</small></div>
@@ -504,6 +503,9 @@ html:not(.mo) .sign{display:none}
           <div class="step d"><b>Entity resolver</b><small>5.6M+ records, abstains when unsure</small><em>decides</em></div>
           <div class="step p"><b>Claude agent</b><small>19 tools, drafts the next move</small><em>proposes</em></div>
           <div class="step d"><b>Approval gate</b><small>nothing goes out without a yes</small><em>decides</em></div>
+        </div>
+          <div class="demo" data-embed="https://drive.google.com/file/d/1jeX-etAu0f_tMmgmRaat-GadZlYCYfI-/preview"><img class="poster" src="images/signal.webp" alt="" width="760" height="507" loading="lazy" decoding="async"><button type="button" class="play" data-cur="Play" aria-label="Watch the Signal demo"><i></i><span>Watch the Signal demo</span></button></div>
+          <p class="note">Video not loading? <a href="https://drive.google.com/file/d/1jeX-etAu0f_tMmgmRaat-GadZlYCYfI-/view" target="_blank" rel="noopener">Open it on Google Drive</a>.</p>
         </div>
       </article>
       <article class="wcard" style="--i:2">
@@ -517,9 +519,8 @@ html:not(.mo) .sign{display:none}
             <li>Ask about a specific moment in a lecture, and the tutor gets the transcript around that timestamp. Ask anything else, and it gets the closest matches.</li>
           </ul>
           <p class="stack">Python, FastAPI, Qdrant, Sentence Transformers</p>
-          <div class="demo" data-embed="https://www.youtube-nocookie.com/embed/9SHnGCMqQsQ?autoplay=1&amp;rel=0"><img class="poster" src="images/sih.webp" alt="" width="760" height="506" loading="lazy" decoding="async"><button type="button" class="play" data-cur="Play" aria-label="Watch the Gradus demo"><i></i><span>Watch the Gradus demo</span></button></div>
-          <p class="note">Video not loading? <a href="https://www.youtube.com/watch?v=9SHnGCMqQsQ" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
         </div>
+        <div class="side">
         <div class="flow" aria-label="Gradus pipeline">
           <div class="fill"></div><div class="dot"></div>
           <div class="step n"><b>Lecture transcript</b><small>text with timestamps</small></div>
@@ -527,6 +528,9 @@ html:not(.mo) .sign{display:none}
           <div class="step d"><b>Qdrant search</b><small>closest chunks, or the moment asked about</small><em>decides</em></div>
           <div class="step p"><b>Tutor model</b><small>answers from the chunks plus general knowledge</small><em>proposes</em></div>
           <div class="step n"><b>Answer</b><small>back to the student</small></div>
+        </div>
+          <div class="demo" data-embed="https://www.youtube-nocookie.com/embed/9SHnGCMqQsQ?autoplay=1&amp;rel=0"><img class="poster" src="images/sih.webp" alt="" width="760" height="506" loading="lazy" decoding="async"><button type="button" class="play" data-cur="Play" aria-label="Watch the Gradus demo"><i></i><span>Watch the Gradus demo</span></button></div>
+          <p class="note">Video not loading? <a href="https://www.youtube.com/watch?v=9SHnGCMqQsQ" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
         </div>
       </article>
       <article class="wcard" style="--i:3">
@@ -844,6 +848,11 @@ function drawTrail(now){
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const age=(now-b.t)/900;ctx.strokeStyle=`rgba(238,240,232,${(1-age)*.32})`;ctx.lineWidth=2+ (1-age)*3;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+(Math.random()-.5)*1.2,b.y+(Math.random()-.5)*1.2);ctx.stroke()}
   if(!pts.length)ctx.clearRect(0,0,cw,chh);
 }
+
+/* ---------- work cards: one taller than the screen scrolls to its end before it sticks ---------- */
+function sizeCards(){$$('.wcard').forEach((c,i)=>c.style.setProperty('--top',Math.min(84+i*16,innerHeight-c.offsetHeight-24)+'px'))}
+addEventListener('resize',sizeCards);sizeCards();
+if(window.ResizeObserver){const ro=new ResizeObserver(sizeCards);$$('.wcard').forEach(c=>ro.observe(c))}
 
 /* ---------- lab sizing ---------- */
 const lab=$('#lab'),track=$('#track'),meter=$('.lab .meter');
