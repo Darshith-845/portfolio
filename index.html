@@ -271,6 +271,12 @@ body[data-tone=ember] .nav .pill:hover{color:var(--fill)}
 .stops .when{font:500 14px var(--body);color:var(--soft)}
 .stops h4{font:600 clamp(22px,2.2vw,30px)/1.15 var(--body);margin:4px 0 8px;letter-spacing:-.01em}
 .stops p{margin:0;color:var(--soft);font-size:16px}
+.stops p a{color:var(--ink);text-underline-offset:3px}
+.stops .tag{font:600 11.5px/1 var(--body);color:var(--soft);border:1px solid var(--line);border-radius:20px;padding:4px 9px;margin-left:10px}
+.stops .tag.win{background:var(--red);border-color:var(--red);color:#fff}
+.stops li.sm{padding:16px 0 18px}
+.stops li.sm h4{font-size:18px;margin:4px 0 4px}
+.stops li.sm p{font-size:15px}
 .scrub{position:sticky;bottom:18px;z-index:20;margin:40px auto 0;max-width:1240px;display:flex;gap:4px;padding:6px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .scrub::-webkit-scrollbar{display:none}
 .nojs .scrub{display:none}
@@ -615,18 +621,32 @@ html:not(.mo) .sign{display:none}
     <p class="kick">05 · Timeline</p>
     <h2 data-split>The path so far</h2>
     <div class="path">
-      <div class="yearBox"><p class="year" id="year">2025</p><p id="yearNote">Five stops, from a national hackathon win in 2025 to now.</p></div>
+      <div class="yearBox"><p class="year" id="year">2024</p><p id="yearNote">Nineteen stops, from a hackathon win in 2024 to now.</p></div>
       <ol class="stops" id="stops">
-        <li data-y="2025"><span class="when">2025</span><h4>National winner, Smart India Hackathon 2025</h4><p>First among about 500 teams across India, with Team Zenith and Gradus, under the Smart Education theme.</p></li>
-        <li data-y="2026"><span class="when">Jul 2026</span><h4>Gradus as a small startup</h4><p>About 900 people signed up.</p></li>
-        <li data-y="2026"><span class="when">Sep 2026</span><h4>Agentic AI intern, IISc</h4><p>CiNT Lab, Department of Aerospace Engineering, under Dr. S. N. Omkar. Building most of the Omnix v2 prototype.</p></li>
-        <li data-y="2026"><span class="when">Nov 2026</span><h4>Track winner, Singapore-India Hackathon 2026</h4><p>Emerging Technologies track, partnered by Singtel. 120 students, 60 from each country, in 20 mixed teams at SMU. Our project was Signal.</p></li>
-        <li data-y="2027"><span class="when">Jan 2027</span><h4>Ready to start full-time</h4><p>Looking for a team building agents, voice AI, evals or inference.</p></li>
+        <li data-y="2024" class="sm"><span class="when">2024</span><span class="tag win">Win</span><h4>First place, ESOT '24</h4><p>Hackathon by the EDC of VIIT, picked from 200+ registrations.</p></li>
+        <li data-y="2024" class="sm"><span class="when">Aug 2024</span><span class="tag">Role</span><h4>Joint Secretary, IEEE VIIT</h4><p>Joined the student branch committee, and the college robotics team the same month.</p></li>
+        <li data-y="2025" class="sm"><span class="when">Feb 2025</span><span class="tag">Project</span><h4>Started building Gradus</h4><p>A team learning platform. I took the AI layer.</p></li>
+        <li data-y="2025"><span class="when">Mar 2025</span><span class="tag win">Win</span><h4>First place, HackMatrix at IIT Patna</h4><p>A 36-hour national hackathon. Team Zenith won among 150+ teams with an EdTech platform.</p></li>
+        <li data-y="2025" class="sm"><span class="when">Spring 2025</span><span class="tag win">Win</span><h4>First in software, Techno-Sci</h4><p>A state-level project competition at MMIT Pune. We won the software domain and finished runner-up overall.</p></li>
+        <li data-y="2025" class="sm"><span class="when">Spring 2025</span><span class="tag">Runner-up</span><h4>NextNiche 2.0</h4><p>Runner-up at an overnight hackathon at AIT Pune. The top five teams went straight into a Shark Tank pitching round, and we won that.</p></li>
+        <li data-y="2025"><span class="when">Jul 2025</span><span class="tag">Project</span><h4>Robocon 2025, software team</h4><p>Wrote and tuned the control systems for two basketball-playing robots, deployed them with Docker, and debugged live during matches at IIT Delhi. I also worked on <a href="https://github.com/Darshith-845/Shooting_rpm">predicting the launch speed</a> for each shot.</p></li>
+        <li data-y="2025" class="sm"><span class="when">Oct 2025</span><span class="tag">Project</span><h4>Gradus goes public</h4><p>Opened up after a 10-day invite-only beta. The team ran it as a small startup, and about 900 people signed up.</p></li>
+        <li data-y="2025"><span class="when">Dec 2025</span><span class="tag win">Win</span><h4>National winner, Smart India Hackathon 2025</h4><p>First among 500+ teams across India, with Team Zenith and Gradus, under the Smart Education theme.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Feb 2026</span><span class="tag">Project</span><h4>StoryWriter</h4><p><a href="https://github.com/Darshith-845/StoryWriter">Agents that plan, write and check</a> long stories.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Mar 2026</span><span class="tag">Runner-up</span><h4>DIPEX 2026</h4><p>Runner-up in Open Innovation, with Gradus. It was also named Winner and Moonshot Project at the NEF Innovation Awards, among 700+ teams.</p></li>
+        <li data-y="2026"><span class="when">Mar 2026</span><span class="tag win">Win</span><h4>First place, NEFIA 2026</h4><p>Pitched Gradus to a panel from JioGenNext, JetSynthesys, Druva and others.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Aug 2026</span><span class="tag">Project</span><h4>It worked in prod</h4><p>Built for The Zerops Challenge. It <a href="https://github.com/Darshith-845/ItWorkedInProd">rebuilds a production bug in Docker</a>.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Sep 2026</span><span class="tag">Talk</span><h4>Hackathon talk, Universal AI University</h4><p>Shared what I've learned from hackathons with a batch of juniors.</p></li>
+        <li data-y="2026"><span class="when">Sep 2026</span><span class="tag">Role</span><h4>Agentic AI intern, IISc</h4><p>CiNT Lab, Department of Aerospace Engineering, under Dr. S. N. Omkar. Working on Omnix.</p></li>
+        <li data-y="2026"><span class="when">Nov 2026</span><span class="tag win">Win</span><h4>Track winner, Singapore-India Hackathon 2026</h4><p>Emerging Technologies track, partnered by Singtel. 120 students, 60 from each country, in 20 mixed teams at SMU. Our project was Signal.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Dec 2026</span><span class="tag">Project</span><h4>ToolSense and claude-handoff</h4><p>Started <a href="https://github.com/Darshith-845/ToolSense">a study of how small models pick tools</a>, and made <a href="https://github.com/Darshith-845/claude-handoff">a handoff tool for long Claude Code sessions</a>.</p></li>
+        <li data-y="2026" class="sm"><span class="when">Dec 2026</span><span class="tag">Project</span><h4>Legwork</h4><p><a href="https://github.com/Darshith-845/Legwork">A voice agent that phones around for you</a>, for the Twilio Voice AI Hackathon. In progress.</p></li>
+        <li data-y="2027"><span class="when">Jan 2027</span><span class="tag">Next</span><h4>Ready to start full-time</h4><p>Looking for a team building agents, voice AI, evals or inference.</p></li>
       </ol>
     </div>
     <div class="scrub" id="scrub" aria-label="Jump to a stop"></div>
   </div>
-  <div class="marq" aria-label="Other wins"><div><span>First place, HackMatrix at IIT Patna, among 150+ teams</span><span>First place, Shark Tank pitching round at AIT Pune</span><span>First place, ESOT '24 at VIIT</span><span>Runner-up, NextNiche 2.0 at AIT Pune, among 50+ teams</span><span>Runner-up, DIPEX 2026 Open Innovation</span><span>Runner-up, Techno-Sci at MMIT</span><span>Winner and Moonshot, NEF Innovation Awards</span><span class="dup" aria-hidden="true"><span>First place, HackMatrix at IIT Patna, among 150+ teams</span><span>First place, Shark Tank pitching round at AIT Pune</span><span>First place, ESOT '24 at VIIT</span><span>Runner-up, NextNiche 2.0 at AIT Pune, among 50+ teams</span><span>Runner-up, DIPEX 2026 Open Innovation</span><span>Runner-up, Techno-Sci at MMIT</span><span>Winner and Moonshot, NEF Innovation Awards</span></span></div></div>
+  <div class="marq" aria-label="Wins"><div><span>First place, HackMatrix at IIT Patna, among 150+ teams</span><span>First place, Shark Tank pitching round at AIT Pune</span><span>First place, ESOT '24 at VIIT</span><span>Runner-up, NextNiche 2.0 at AIT Pune, among 50+ teams</span><span>Runner-up, DIPEX 2026 Open Innovation</span><span>Runner-up, Techno-Sci at MMIT</span><span>Winner and Moonshot, NEF Innovation Awards</span><span class="dup" aria-hidden="true"><span>First place, HackMatrix at IIT Patna, among 150+ teams</span><span>First place, Shark Tank pitching round at AIT Pune</span><span>First place, ESOT '24 at VIIT</span><span>Runner-up, NextNiche 2.0 at AIT Pune, among 50+ teams</span><span>Runner-up, DIPEX 2026 Open Innovation</span><span>Runner-up, Techno-Sci at MMIT</span><span>Winner and Moonshot, NEF Innovation Awards</span></span></div></div>
 </section>
 
 <section id="moments" class="sec moments" data-tone="dark" data-label="Off the screen" data-n="06" aria-label="Photos" style="--z:7">
@@ -802,7 +822,7 @@ const clock=()=>{const t=timeIn('Asia/Kolkata');if(!t)return;const [h,m]=t.split
 
 /* ---------- path scrub ---------- */
 const stops=$$('#stops li');
-$('#scrub').innerHTML=stops.map((s,i)=>`<button type="button" data-i="${i}"><b>${esc(s.querySelector('.when').textContent)}</b>${esc(s.querySelector('h4').textContent.split(',')[0].slice(0,28))}</button>`).join('');
+$('#scrub').innerHTML=stops.map((s,i)=>`<button type="button" data-i="${i}"><b>${esc(s.querySelector('.when').textContent)}</b>${esc(s.querySelector('h4').textContent.replace(/^(First place|First in software|National winner|Track winner|Joint Secretary|Agentic AI intern|Hackathon talk), /,'').split(',')[0].slice(0,28))}</button>`).join('');
 const scrubBtns=$$('#scrub button');
 $('#scrub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;glideTo(yOf(stops[+b.dataset.i])-innerHeight*.35)});
 
@@ -903,7 +923,7 @@ function update(now){
   stops.forEach((s,i)=>s.classList.toggle('on',i===act));
   scrubBtns.forEach((b,i)=>b.classList.toggle('on',i===act));
   if(act!==lastAct){lastAct=act;const b=scrubBtns[act],sc=b&&b.parentElement;if(b&&sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:b.offsetLeft-sc.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
-  const yr=act>=0?stops[act].dataset.y:'2025';if(yr!==lastYear){lastYear=yr;scramble(yearEl,yr,500);$('#yearNote').textContent=act>=0?stops[act].querySelector('.when').textContent+': '+stops[act].querySelector('h4').textContent+'.':'Keep scrolling. Each stop lights up as you reach it.'}
+  const yr=act>=0?stops[act].dataset.y:'2024';if(yr!==lastYear){lastYear=yr;scramble(yearEl,yr,500);$('#yearNote').textContent=act>=0?stops[act].querySelector('.when').textContent+': '+stops[act].querySelector('h4').textContent+'.':'Keep scrolling. Each stop lights up as you reach it.'}
   // photo rows
   rows.forEach(rw=>{const r=rw.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const q=(vh-r.top)/(vh+r.height);const span=Math.max(0,rw.scrollWidth-innerWidth);const d=+rw.dataset.dir;const x=d<0?-q*span*.8:-(1-q)*span*.8;rw.style.transform=`translate3d(${x}px,0,0)`});
   // beliefs
